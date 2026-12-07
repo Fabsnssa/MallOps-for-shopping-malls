@@ -320,7 +320,7 @@ En la **Semana 4** se completó el **Entregable de Modelado Funcional** (Unidad 
 
 El sistema interactúa con cuatro actores humanos (*Gestor Comercial / Leasing*, *Encargado de Locatario*, *Auditor de Campo* y *Contador / Finanzas*) y un actor automatizado (*n8n / Motor IA & Scheduler*).
 
-![Diagrama de Casos de Uso General de MallOps](diagramas/03_casos_de_uso_general.png)
+![Diagrama de Casos de Uso General de MallOps — Visual Paradigm CE](diagramas/vp/01_Casos_de_Uso_General.png)
 
 #### Especificación de Casos de Uso Críticos
 
@@ -338,19 +338,19 @@ El sistema interactúa con cuatro actores humanos (*Gestor Comercial / Leasing*,
 
 El siguiente diagrama de actividades UML 2.5 integra el flujo completo del período mensual entre los cuatro subsistemas de **MallOps**, incorporando barras de bifurcación paralela (*fork/join*) para el despacho simultáneo de notificaciones `n8n + IA`, registro inmutable en *Audit Trail* y gestión de cobranza/caución.
 
-![Diagrama de Actividades Ciclo Mensual End-to-End](diagramas/09_actividad_ciclo_mensual_e2e.png)
+![Diagrama de Actividades Ciclo Mensual End-to-End — Visual Paradigm CE](diagramas/vp/04_Actividad_Ciclo_Mensual_E2E.png)
 
 #### B. Algoritmo Iterativo de Prorrateo de Expensas con Topes (*Caps*) — `RN-07`
 
 Este diagrama modela la lógica de punto fijo convergente que resuelve la redistribución proporcional del diferencial no cubierto por tiendas ancla (`D-04`, `D-05`, `D-06`), protegiendo al sistema frente al caso borde donde `Σ capᵢ < G`.
 
-![Diagrama de Actividades Prorrateo Iterativo de Caps](diagramas/04_actividad_prorrateo_caps.png)
+![Diagrama de Actividades Prorrateo Iterativo de Caps — Visual Paradigm CE](diagramas/vp/02_Actividad_Prorrateo_Caps.png)
 
 #### C. Flujo de Detección Estadística (`Z-Score Robusto`) y Auditoría en Campo — `RN-04`, `RN-05`, `RN-06`
 
 El diagrama con carriles de responsabilidad (*swimlanes*) muestra la coordinación entre el locatario, el motor automático en **Laravel 12 + n8n** y el auditor de campo durante las inspecciones de *punto fijo* o *compra misteriosa*.
 
-![Diagrama de Actividades Auditoría y Z-Score](diagramas/05_actividad_auditoria_zscore.png)
+![Diagrama de Actividades Auditoría y Z-Score — Visual Paradigm CE](diagramas/vp/03_Actividad_Auditoria_ZScore.png)
 
 ---
 
@@ -360,7 +360,7 @@ El diagrama con carriles de responsabilidad (*swimlanes*) muestra la coordinaci�
 
 En la **Semana 5** se construyó el modelo estructural del dominio orientado a objetos aplicando **Kendall & Kendall** y **Sommerville (Cap. 5)**. La separación entre `Contrato` y `ContratoVersion` materializa el control de versiones histórico (`RN-15`), mientras que `LiquidacionMensual.hashInsumos` y `AuditTrailEntry` garantizan idempotencia (`RN-13`) e inmutabilidad (`RN-14`).
 
-![Diagrama de Clases del Dominio MallOps](diagramas/06_clases_dominio.png)
+![Diagrama de Clases del Dominio MallOps — Visual Paradigm CE](diagramas/vp/05_Clases_Dominio_MallOps.png)
 
 ### 5.2 Diagramas de Secuencia (UML 2.5)
 
@@ -368,13 +368,13 @@ En la **Semana 5** se construyó el modelo estructural del dominio orientado a o
 
 El diagrama de secuencia siguiente detalla la interacción temporal entre el usuario financiero, el frontend **React 19 + Inertia.js v2**, el backend **Laravel 12 / Ziggy**, el **Motor de Liquidación**, **PostgreSQL (Eloquent ACID)** y el bus **AuditTrail / n8n** durante el cierre mensual (`RN-01`, `RN-07`, `RN-13`, `RN-14`), mediante fragmentos combinados `alt` y `loop`.
 
-![Diagrama de Secuencia Motor de Liquidación Idempotente](diagramas/07_secuencia_liquidacion.png)
+![Diagrama de Secuencia Motor de Liquidación Idempotente — Visual Paradigm CE](diagramas/vp/06_Secuencia_Liquidacion_Dual.png)
 
 #### B. Ingesta de Cierre Z, Detección `Z-Score` y Flujo `n8n` + IA
 
 Este diagrama modela la validación de ventas netas (`RN-05`), la evaluación estadística (`RN-06`) y el disparo asíncrono hacia `n8n` e IA (con registro de *tokens* y generación de `OrdenAuditoria` + `AuditTrailEntry`) cuando `|Z_robusto| > 3.0`.
 
-![Diagrama de Secuencia Ingesta Cierre Z y Flujo n8n IA](diagramas/10_secuencia_auditoria_n8n_ia.png)
+![Diagrama de Secuencia Ingesta Cierre Z y Flujo n8n IA — Visual Paradigm CE](diagramas/vp/07_Secuencia_Auditoria_n8n_IA.png)
 
 #### Flujos Secundarios Documentados en Semana 5
 
@@ -386,7 +386,7 @@ Este diagrama modela la validación de ventas netas (`RN-05`), la evaluación es
 
 Con transparencia técnica sobre el estado actual del repositorio `Fabsnssa/MallOps-for-shopping-malls`:
 
-- **Completado al cierre de Semana 5 (Semanas 1–5):** Documentación integral de diagnóstico y análisis (`docs-diagnostico-proyecto/`), transcripción formal de la planificación (`docs/planificacion-academica.md`), tablero Kanban con límites WIP y backlog estimado (`16` HUs / `89` SP), matriz de requisitos y criterios *Given-When-Then*, diagramas UML 2.5 I y II (`10` diagramas técnicos en `docs/diagramas/`), diseño del prototipo inicial UI/UX y este informe consolidado en formatos `.md` y `.docx`.
+- **Completado al cierre de Semana 5 (Semanas 1–5):** Documentación integral de diagnóstico y análisis (`docs-diagnostico-proyecto/`), transcripción formal de la planificación (`docs/planificacion-academica.md`), tablero Kanban con límites WIP y backlog estimado (`16` HUs / `89` SP), matriz de requisitos y criterios *Given-When-Then*, proyecto UML 2.5 en **Visual Paradigm Community Edition 18.1** ([MallOps_UML.vpp](diagramas/MallOps_UML.vpp) con `7` diagramas exportados en `docs/diagramas/vp/` + [documento-diagramas.md](documento-diagramas.md)), diseño del prototipo inicial UI/UX y este informe consolidado en formatos `.md` y `.docx`.
 - **Pendiente de codificación (en cola *Listo / Ready* para Hito 2 — Semanas 6 y 7):** Inicialización del proyecto en **Laravel Herd (`mallops.test`)** con **Laravel 12 (PHP 8.2)** + **React 19 / TypeScript / Tailwind CSS 4 / Inertia.js v2 / Radix UI / Lucide / Vite 6**, creación de migraciones y modelos **Eloquent ORM** sobre **PostgreSQL** (`SQLite` para suite de tests TDD), endpoints documentados en **OpenAPI/Swagger** con rutas **Ziggy**, pruebas unitarias del motor dual/prorrateo y despliegue de workflows en **n8n** y entorno Cloud.
 
 #### Prototipo Inicial UI/UX (Maquetas React 19 + Tailwind CSS 4 + Radix UI)
